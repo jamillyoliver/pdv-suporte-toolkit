@@ -1,0 +1,6 @@
+[2026-07-22 15:05:19] [TESTE_UNITARIO] AÇÃO: EXECUCAO | DETALHE: Executado teste de auditoria.
+[2026-07-22 15:05:20] [N1] AÇÃO: EXPORTAR_DIAGNOSTICO | DETALHE: Relatório TXT e HTML gerados no diretório.
+[2026-07-22 15:05:20] [N1] AÇÃO: EXPORTAR_DIAGNOSTICO | DETALHE: Relatório TXT e HTML gerados no diretório.
+[2026-07-22 15:05:21] [N0] AÇÃO: ABRIR_PORTAL_WEB | DETALHE: Portal de autoatendimento aberto no navegador.
+[2026-07-22 15:05:22] [N1] AÇÃO: PING_GATEWAY | DETALHE: Ping efetuado com sucesso no gateway local.
+[2026-07-22 15:05:22] [N1] AÇÃO: FLUSH_DNS | DETALHE: Cache de DNS do host limpo com ipconfig /flushdns.

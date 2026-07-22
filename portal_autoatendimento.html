@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N0 - Portal de Autoatendimento do Caixa</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --panel-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        header {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-title h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo-title p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .badge-n0 {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        main {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 25px;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--glass-shadow);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        /* FAQ Content */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .faq-header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .faq-header:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-icon {
+            font-size: 18px;
+            color: var(--primary);
+            transition: transform 0.2s ease;
+        }
+
+        .faq-body {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            border-top: 1px solid transparent;
+        }
+
+        .faq-item.open .faq-body {
+            padding: 15px 20px;
+            max-height: 500px;
+            border-top-color: var(--border-color);
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .step-list {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .step-list li {
+            margin-bottom: 8px;
+        }
+
+        .step-highlight {
+            color: #f8fafc;
+            font-weight: 500;
+        }
+
+        /* Chatbot Panel */
+        .chatbot-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            background: rgba(255, 255, 255, 0.06);
+            align-self: flex-start;
+            border-bottom-left-radius: 3px;
+            border: 1px solid var(--border-color);
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: #fff;
+            align-self: flex-end;
+            border-bottom-right-radius: 3px;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px 15px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send-btn {
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            width: 45px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .chat-chips {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .chip {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Action Footer */
+        footer {
+            max-width: 1200px;
+            width: 100%;
+            margin: 25px auto 0 auto;
+            text-align: center;
+            padding: 15px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .action-card {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .action-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .action-card-text h4 {
+            color: #fca5a5;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .action-card-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .escalate-btn {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .escalate-btn:hover {
+            background: #dc2626;
+        }
+
+        /* Modal styling */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .modal-header h3 {
+            font-size: 18px;
+            color: #fca5a5;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-form-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .submit-form-btn:hover {
+            background: var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon">N0</div>
+            <div class="logo-title">
+                <h1>Central de Autoatendimento do Caixa</h1>
+                <p>Resolução rápida e independente de incidentes de check-out</p>
+            </div>
+        </div>
+        <div class="badge-n0">Nível 0 - Autoajuda</div>
+    </header>
+
+    <main>
+        <!-- Panel 1: Interactive FAQ guides -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>📖</span> Guia de Resolução Rápida (FAQs)
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab('tab-impressora')">🖨️ Impressora</button>
+                <button class="tab-btn" onclick="switchTab('tab-tef')">💳 PIN Pad TEF</button>
+                <button class="tab-btn" onclick="switchTab('tab-senha')">🔑 Senha & Login</button>
+                <button class="tab-btn" onclick="switchTab('tab-balanca')">⚖️ Balança</button>
+            </div>
+
+            <!-- Tab: Impressora -->
+            <div id="tab-impressora" class="tab-content">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>A impressora não está saindo papel ou está piscando vermelho</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-body">
+                        <p>Isso geralmente ocorre por tampa mal fechada, papel preso ou falta de bobina térmica.</p>
+                        <ul class="step-list">
+                            <li>1. Pressione a alavanca lateral e <span class="step-highlight">abra a tampa da impressora</span>.</li>
+                            <li>2. Verifique se o rolo de papel térmico está posicionado corretamente (a face sensível do papel deve estar virada para cima).</li>
+                            <li>3. Puxe um pedaço do papel para fora e feche a tampa firmemente até ouvir um estalo.</li>
+                            <li>4. Certifique-se de que a luz indicadora (LED) voltou a ficar verde.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>A impressora está ligada, mas o PDV dá erro de impressão</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-body">
+                        <p>Pode haver travamento na fila lógico-eletrônica do Spooler de impressão do Windows.</p>
+                        <ul class="step-list">
+                            <li>1. Verifique se o cabo USB preto grosso na parte traseira da impressora não está frouxo.</li>
+                            <li>2. Desligue a impressora no botão físico (liga/desliga), aguarde 5 segundos e ligue-a novamente.</li>
+                            <li>3. Se a falha persistir, a fila de impressão no computador pode ter travado. Neste caso, chame o suporte técnico para rodar a <span class="step-highlight">Opção [1] (Reiniciar Spooler)</span> no painel deles.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: TEF -->
+            <div id="tab-tef" class="tab-content" style="display: none;">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>O PIN Pad TEF não acende ou exibe "Erro USB / Código 43"</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-body">
+                        <p>Isso indica que o sistema operacional perdeu a comunicação física com a placa do leitor de cartões.</p>
+                        <ul class="step-list">
+                            <li>1. Retire o cabo USB do PIN Pad do computador.</li>
+                            <li>2. <span class="step-highlight">Troque de porta USB</span>. Conecte-o nas portas traseiras do computador (diretamente conectadas à placa-mãe) ou em portas USB azuis (3.0).</li>
+                            <li>3. Aguarde 10 segundos para que o Windows instale o driver novamente. O leitor deverá acender e apitar.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Dá erro "CliSiTef Offline" ao passar cartões de crédito/débito</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-body">
+                        <p>O aplicativo gerenciador local perdeu a conexão ou não foi iniciado localmente.</p>
+                        <ul class="step-list">
+                            <li>1. Verifique se a internet do caixa está funcionando (tente abrir um site ou consulte a rede).</li>
+                            <li>2. Reinicie o sistema do caixa. Na inicialização do PDV, a porta de comunicação local TCP 4321 é restabelecida.</li>
+                            <li>3. Se persistir, o analista de suporte N1 pode reativar o serviço instantaneamente usando a <span class="step-highlight">Opção [2] do Painel de Diagnóstico</span>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Senha -->
+            <div id="tab-senha" class="tab-content" style="display: none;">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>Esqueci minha senha de operador de caixa. O que fazer?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-body">
+                        <p>Por questões de governança de segurança corporativa, você não pode redefinir sua senha diretamente.</p>
+                        <ul class="step-list">
+                            <li>1. Solicite ao gerente ou encarregado de TI da loja que efetue o reset do seu caixa.</li>
+                            <li>2. O encarregado irá acessar o painel técnico N1 e utilizar a <span class="step-highlight">Opção [5] (Resetar Senha de Operador)</span>.</li>
+                            <li>3. A senha do seu usuário retornará para o valor padrão <span class="step-highlight">"1234"</span>. Efetue o login com ela e configure uma nova senha imediatamente no primeiro acesso.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Balança -->
+            <div id="tab-balanca" class="tab-content" style="display: none;">
+                <div class="faq-item">
+                    <div class="faq-header" onclick="toggleFaq(this)">
+                        <span>O PDV não puxa o peso da balança Toledo de forma automática</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-body">
+                        <p>Geralmente ocorre por cabos seriais desconectados ou peso instável no prato da balança.</p>
+                        <ul class="step-list">
+                            <li>1. Certifique-se de que a balança está exibindo "0.000 kg" no visor digital. Pressione o botão <span class="step-highlight">"Zero" / "TARA"</span> se houver oscilações.</li>
+                            <li>2. Verifique se o prato de metal superior não está encostando em canaletas de plástico ou produtos no balcão (qualquer atrito impede a leitura do peso).</li>
+                            <li>3. Verifique o cabo serial RS-232 (ou conversor USB-Serial) que conecta a balança na CPU do caixa. Aperte bem as travas rosqueáveis.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Escalation Area inside the FAQ panel -->
+            <div class="action-card">
+                <div class="action-card-text">
+                    <h4>Não conseguiu resolver o problema sozinho?</h4>
+                    <p>Abra um chamado instantâneo para a equipe técnica de Nível 1.</p>
+                </div>
+                <button class="escalate-btn" onclick="openEscalateModal()">Acionar Suporte N1</button>
+            </div>
+        </div>
+
+        <!-- Panel 2: Interactive self-help virtual assistant -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>🤖</span> Assistente de Ajuda Virtual
+            </div>
+            
+            <div class="chatbot-container">
+                <div class="chat-chips" id="chat-chips">
+                    <span class="chip" onclick="sendQuickMessage('Impressora não funciona')">🖨️ Impressão</span>
+                    <span class="chip" onclick="sendQuickMessage('Erro no cartão/TEF')">💳 Cartão/TEF</span>
+                    <span class="chip" onclick="sendQuickMessage('Esqueci minha senha')">🔑 Esqueci Senha</span>
+                    <span class="chip" onclick="sendQuickMessage('Balança não lê peso')">⚖️ Balança</span>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        Olá! Eu sou o assistente virtual N0 de autoajuda. Escolha uma das opções acima ou digite sua dúvida para podermos tentar resolver seu incidente agora mesmo de forma rápida!
+                    </div>
+                </div>
+                
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="Digite sua dúvida aqui..." onkeypress="handleKeyPress(event)">
+                    <button class="chat-send-btn" onclick="sendMessage()">➔</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Support Escalation Modal -->
+    <div class="modal" id="escalate-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Abrir Chamado Técnico (N1)</h3>
+                <button class="close-modal" onclick="closeEscalateModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="esc-operador">Nome do Operador / Gerente</label>
+                <input type="text" id="esc-operador" class="form-control" placeholder="Ex: Lucas Silva">
+            </div>
+            <div class="form-group">
+                <label for="esc-caixa">Número do Caixa (PDV)</label>
+                <input type="number" id="esc-caixa" class="form-control" value="1" min="1">
+            </div>
+            <div class="form-group">
+                <label for="esc-equipamento">Equipamento com Problema</label>
+                <select id="esc-equipamento" class="form-control">
+                    <option value="impressora">Impressora Térmica</option>
+                    <option value="tef">PIN Pad TEF</option>
+                    <option value="balanca">Balança de Check-out</option>
+                    <option value="outros">Problema de Software / Outros</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="esc-descricao">Descrição detalhada do problema</label>
+                <textarea id="esc-descricao" class="form-control" rows="3" placeholder="Descreva o que ocorreu..."></textarea>
+            </div>
+            <button class="submit-form-btn" onclick="submitEscalationForm()">Registrar Chamado</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 - PDV Diagnostic Toolkit | Padrão ITIL de Camadas de Suporte Corporativo</p>
+    </footer>
+
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        // FAQ accordion logic
+        function toggleFaq(header) {
+            const item = header.parentElement;
+            const isOpen = item.classList.contains('open');
+            
+            // Close other FAQs
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('open');
+            });
+            
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        }
+
+        // Chatbot logic
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        function appendMessage(sender, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.innerHTML = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            
+            appendMessage('user', text);
+            chatInput.value = '';
+            
+            setTimeout(() => {
+                processBotResponse(text.toLowerCase());
+            }, 600);
+        }
+
+        function sendQuickMessage(text) {
+            appendMessage('user', text);
+            setTimeout(() => {
+                processBotResponse(text.toLowerCase());
+            }, 600);
+        }
+
+        function processBotResponse(query) {
+            let response = "";
+            if (query.includes('impres') || query.includes('papel') || query.includes('bobina')) {
+                response = "🤖 <b>Dica para Impressora:</b> Abra a tampa, verifique se a bobina térmica foi inserida na direção correta (a parte sensível virada para cima) e feche com firmeza até ouvir o 'click'. Se o LED do painel não acender, verifique se a fonte traseira preta está conectada na tomada.";
+            } else if (query.includes('cart') || query.includes('tef') || query.includes('pin') || query.includes('gertec')) {
+                response = "🤖 <b>Dica para PIN Pad:</b> Desconecte o cabo USB do PIN Pad do computador e reconecte-o em outra porta USB na parte traseira da CPU. Isso força o Windows a reinstalar a porta de comunicação COM virtual.";
+            } else if (query.includes('senha') || query.includes('login') || query.includes('entrar')) {
+                response = "🤖 <b>Dica para Senha:</b> Para resetar sua senha, chame o gerente ou encarregado da loja. Ele deve usar o terminal do suporte e executar o reset do operador. Sua senha temporária voltará para <b>'1234'</b>.";
+            } else if (query.includes('balan') || query.includes('peso') || query.includes('toledo')) {
+                response = "🤖 <b>Dica para Balança:</b> Verifique se há sujeira ou sacolas encostando embaixo do prato de pesagem. Limpe e aperte o botão 'Zero' no visor antes de recolher o peso no PDV.";
+            } else {
+                response = "🤖 Desculpe, não entendi muito bem. Você pode tentar escolher um dos botões rápidos no topo do painel ou nos contatar abrindo um chamado clicando em <b>'Acionar Suporte N1'</b>.";
+            }
+            appendMessage('bot', response);
+        }
+
+        // Modal triggers
+        function openEscalateModal() {
+            document.getElementById('escalate-modal').classList.add('open');
+        }
+
+        function closeEscalateModal() {
+            document.getElementById('escalate-modal').classList.remove('open');
+        }
+
+        function submitEscalationForm() {
+            const operador = document.getElementById('esc-operador').value.trim();
+            const caixa = document.getElementById('esc-caixa').value;
+            const equipamento = document.getElementById('esc-equipamento').value;
+            const desc = document.getElementById('esc-descricao').value.trim();
+
+            if (!operador || !desc) {
+                alert("Por favor, preencha seu nome e a descrição do problema.");
+                return;
+            }
+
+            alert(`✔ Chamado registrado com sucesso!\nOperador: ${operador}\nCaixa: PDV ${caixa}\nStatus: Enviado para a fila de Triagem do Nível 1. Em breve um analista entrará em contato.`);
+            closeEscalateModal();
+            
+            // Log local simulation
+            console.log(`INCIDENT_OPEN: Operador ${operador} abriu chamado para ${equipamento}. Detalhe: ${desc}`);
+        }
+    </script>
+</body>
+</html>
